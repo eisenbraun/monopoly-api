@@ -10,7 +10,8 @@ class Property
 {
     use HasFactory;
 
-    private static function properties () {
+    private static function properties()
+    {
         $json = resource_path('json/monopoly.json');
         $monopoly = File::json($json);
         $filtered = array_filter($monopoly['properties'], function ($property) {
@@ -52,26 +53,26 @@ class Property
         }, $filtered);
     }
 
-    public static function all () {
+    public static function all()
+    {
         $properties = [];
 
         foreach (self::properties() as $property) {
             if ($property['group'] !== 'Special') {
-              array_push($properties, [
-                "id" => $property['id'],
-                "name" => $property['name'],
-                "group" => strtolower($property['group']),
-                "price" => $property['price']
-              ]);
+                array_push($properties, [
+                    "id" => $property['id'],
+                    "name" => $property['name'],
+                    "group" => strtolower($property['group']),
+                    "price" => $property['price']
+                ]);
             }
         }
 
-      return $properties;
+        return $properties;
     }
 
-    public static function find ($id) {
-        return array_values(array_filter(self::properties(), function ($prop) use ($id) {
-            return $prop['id'] === $id;
-        }))[0];
+    public static function find(string $property)
+    {
+        return array_find(self::properties(), fn($prop) => $prop['id'] === $property);
     }
 }
