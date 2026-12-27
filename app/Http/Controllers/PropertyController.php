@@ -13,9 +13,7 @@ class PropertyController extends Controller
 
         // testing for valid offset
         $offset = filter_var(request('offset'), FILTER_VALIDATE_INT);
-        $offset = $offset !== false && $offset > 0 && $offset < count($properties)
-            ? $offset
-            : 0;
+        $offset = $offset !== false && $offset > 0 ? $offset : 0;
 
         return response()->json(array_slice($properties, $offset, 5));
     }

@@ -20,7 +20,7 @@ All endpoints are read-only and response to a GET request only.
 
 | Path | Description |
 | --- | --- |
-| `/api/properties` | Returns the next 5 properties or the remaining properties if less than 5. The `offset` attribute can be used to set the starting property. The `offset` value must be between `0` and `21`. Invalid `offset` values are ignored.|
+| `/api/properties` | Returns the next 5 properties or the remaining properties if less than 5. The `offset` attribute can be used to set the starting property. An invalid `offset` or one below `0` will return the first 5 properties. An `offset` larger than the last index will return an empty array.|
 | `/api/{property_name}` | Returns the details of a specific property. Returns a `404` response if a invalid property was requested.|
 
 ```

@@ -78,18 +78,12 @@ class PropertyApiTest extends TestCase
         );
     }
 
-    public function test_properties_with_invalid_offset_returns_json(): void
+    public function test_properties_with_large_offset_returns_json(): void
     {
-        $response = $this->get('/api/properties?offset=555');
+        $response = $this->get('/api/properties?offset=22');
 
         $response->assertJson(
-            fn(AssertableJson $json) =>
-            $json
-                ->has(5)
-                ->first(
-                    fn(AssertableJson $json) =>
-                    $json->where('id', 'mediterraneanave')->etc()
-                )
+            fn(AssertableJson $json) => $json->has(0)
         );
     }
 
